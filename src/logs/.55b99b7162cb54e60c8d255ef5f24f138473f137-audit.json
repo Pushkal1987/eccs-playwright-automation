@@ -6,34 +6,24 @@
     "auditLog": "src\\logs\\.55b99b7162cb54e60c8d255ef5f24f138473f137-audit.json",
     "files": [
         {
-            "date": 1791183524117,
-            "name": "src\\logs\\framework-2026-10-05.log",
-            "hash": "df97a4729265cc1627a1fe9c8d2fa0865fed6d51300577a724d2b41d5c62524e"
+            "date": 1793357525639,
+            "name": "src\\logs\\framework-2026-10-30.log",
+            "hash": "13adbc4ee3a1412b5627ce99b2762b70c7cc9888d21ff0048da7053016ff3aee"
         },
         {
-            "date": 1791267571174,
-            "name": "src\\logs\\framework-2026-10-06.log",
-            "hash": "56d30723204d678b9b8e8ef0b683b9b47ce0657e924733239c938d090648d74c"
+            "date": 1793706350219,
+            "name": "src\\logs\\framework-2026-11-03.log",
+            "hash": "efa3976cbc0d08bca85bb38d3f6a6054d8b0f2b2627b68620a344710940a787e"
         },
         {
-            "date": 1791353826136,
-            "name": "src\\logs\\framework-2026-10-07.log",
-            "hash": "28e2592f38bc0446ca7e70da12cfbc60a87d9c98a438927756f0ea4da39f38dc"
+            "date": 1793792490941,
+            "name": "src\\logs\\framework-2026-11-04.log",
+            "hash": "3ffdb00809ddf778cc13cb5e835dd6820c87ec2561932139435d09655015ef95"
         },
         {
-            "date": 1791547553368,
-            "name": "src\\logs\\framework-2026-10-09.log",
-            "hash": "40b6ca42fac59cb4240a251ce9cc01ab21ed4084607d2cfac3054548d52a1727"
-        },
-        {
-            "date": 1791635494343,
-            "name": "src\\logs\\framework-2026-10-10.log",
-            "hash": "51be18522f3617db05e68b97f8dfe98b80c43be35d084b65b818beec9f40b385"
-        },
-        {
-            "date": 1791694629610,
-            "name": "src\\logs\\framework-2026-10-11.log",
-            "hash": "daeb0c28a25d8ae884e18cc6653c096ba0eccba1f96d4cdf1653dea1eaeea0fa"
+            "date": 1793860256388,
+            "name": "src\\logs\\framework-2026-11-05.log",
+            "hash": "4a42393b995639c9ed43de9f13cd0ef4f5d0cf5b38cc23e8e1a7a45c57170415"
         }
     ],
     "hashType": "sha256"

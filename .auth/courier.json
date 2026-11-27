@@ -1,0 +1,205 @@
+{
+  "cookies": [
+    {
+      "name": "BIGipServereccsidmu.cbic.gov.in_Pool",
+      "value": "!0/6nGK+a9bH4Y31ymKIlMqXDXwMlea8/RC7JSroKvte4/KvqLgWqWiQhth+Zn5LhBxjp48TQWeUT7wQ=",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/PATH/PATH/PATH/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS01d8b046",
+      "value": "01d7c284c09f452ad2b0ce349dad3e1c0899e1a6cc889c42bf0813af66857b6053277a97ce48ecb07135d1877fc42f7a28eb7223a39490bcd47e9a18011ebccda40624432bd67b892ffbe2b74464033b7f4c14df3e249de88587e4ee2d3cf130c2c5f4cb9b5c9b9975522da6a50953a7fc4b58496eb19063a786acd2354850d0831b52c91e0fc80533603dc1e1969ee31c6b7365c4",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/PATH/PATH/PATH/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "CBIC_LOGIN_ATTEMPT",
+      "value": "2adf25de68152e79c203a0957e4695295bdcf27ae33a0a30c5d6b8b86058fef0",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/oamcustompages",
+      "expires": 1789755915.454896,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS0160b258",
+      "value": "01d7c284c0c7729fde3a9b0be877f039fbc1880934889c42bf0813af66857b6053277a97ce48ecb07135d1877fc42f7a28eb7223a39490bcd47e9a18011ebccda40624432bd67b892ffbe2b74464033b7f4c14df3e249de88587e4ee2d3cf130c2c5f4cb9b5c9b9975522da6a50953a7fc4b58496e6aac574261a92a307c2347258a1067a54f9a8c904ce085856c0cdec73379105b",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/oamcustompages",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "BIGipServereccsidmu.cbic.gov.in_Pool",
+      "value": "!k+q2zYn+x+bU4RpymKIlMqXDXwMleegNphkgymmgaGsnTQ7wPTML0S52AsnD9KaeGIc3p3d06ZHKAxQ=",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/PATH/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS0113ba1e",
+      "value": "01d7c284c0830d36af7d568868012d9d19e7126fa6889c42bf0813af66857b6053277a97ce48ecb07135d1877fc42f7a28eb7223a345e2da0dc78fe44c38589fe3fd5896849a6e0c2cdce9653261c8e91191fcf15f97a1dc1765130157659509044f0fd8dcaf72187e58216b9745b37c3ebd8984b359e75d0e567295fd7233dba27249e2e5ac3a731f467c843f00242125ea24e017a1930a0d474dc1643e2a3d3544cacdca2852adc208ad8f68f98fca3fa70224a05051b5a8b58780f06f2c9e26415f154b",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/PATH/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "JSESSIONID",
+      "value": "-Hq1v48JP2Enl8vFzuicT4DIIiD8l1wlU85t3T_VA5uuy7keTnFx!-288932767",
+      "domain": "eccsuat.cbic.gov.in",
+      "path": "/eccs/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS01f1ca2e",
+      "value": "01d7c284c0c13169ab5e4cf88ff94d020da7a317b459bc5f55378b8a9dadad1f55724a1629abfd20f93b1e399582f2a931e046cdc7362afd774eca58c222fb78446c6e73106dbc917faeef4dd1ac6a6222b1351656da5ae7f4bea49c4045c164af30dfca13093d3c4615535160f8ada54baca531a7",
+      "domain": "eccsuat.cbic.gov.in",
+      "path": "/eccs/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "BIGip",
+      "value": "!CYGrGvmHVxmxBntymKIlMqXDXwMleWQfriBpaySyKbhC+jzhHY32gAdpS6v8aXAY3xN+cMRsbZWp7IQ=",
+      "domain": "eccsuat.cbic.gov.in",
+      "path": "/PATH/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS01c8fb7e",
+      "value": "01d7c284c0ab0f3dd1993e2eb34cd9bb8cbd3cc4f359bc5f55378b8a9dadad1f55724a1629abfd20f93b1e399582f2a931e046cdc7362afd774eca58c222fb78446c6e73106dbc917faeef4dd1ac6a6222b13516561fff910d6d4c04c6725d855adcec0a650eaf2e159565fe3d8f3e2e212e6b6036",
+      "domain": "eccsuat.cbic.gov.in",
+      "path": "/PATH/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS014bb4dc028",
+      "value": "011db209e3ef01e1561626420ffbaefa3f1418fa98681a8cea7ea88823ac6ef5c94300b6ac16d42bf36e71d2631cc3dba43caffff3",
+      "domain": ".eccsuat.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "OAM_REQ_COUNT",
+      "value": "VERSION_4~2",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": 1789756516.456624,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "JSESSIONID",
+      "value": "9EG1v2hnZZ3ALvTrsp_DhggaQamD7_WLyj9buDGo1alN34bHI9g5!-1500412924",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS0142ed8e028",
+      "value": "011db209e31b35d7f636538c0ac579b35e1cc831087d9d6f844f8d891f6744456d2c229e0e80b82df5221b11b322bcc96200a17626",
+      "domain": ".eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "OAM_ID",
+      "value": "VERSION_5~qPwwp0XqFxvPnS9I/hlrUQ==~IZc9r7v5crgqSqgVioJA9rKpqrA31HRGjbsRF0CmiHivI4uQOfwhIUUiyBqy2e5jRnEEDtXGmN6eyQHx8NbtavK8bKnua8/uEVd0ONn3H7TMsV7PCaIYw2+kgDSgwxXMrKyvm6mXUQNemvtzmA+qTvyrxvh1BmtWoMVeR4U/Y42GjSLoyhx1MWUo79ZWIDELUScOFbLN+jdKQjCIWWQzaKoSuPuJsfokAwte9XfRQuPkJywmuwAMusyS0PevSN+hRa0D/Dk6s3D5HkXKT1I5BojNggZ6RljN/RXv2YEufN6VC94H8uVKkoDsEYYNGqhnY5zzeaqXEBuunXglIGe3OYaOYgsEaIitlmpWVn350xER0LkIi/GeMnXK4IWk9s0hWIeAT6UJ5NrYJf7jBJWCGX0fC55t2s7zvHLNgmufQo7Teyitt4xuXGD6SsJ80M0mguXJ3OmjcazJcExN7+ehcxdSRPI/Xx7N14COvLEk23M=",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "OAM_REQ_0",
+      "value": "invalid",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "OAM_REQ_1",
+      "value": "invalid",
+      "domain": "eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS0142ed8e",
+      "value": "01d7c284c0507bb9e4fd952d9eec75e9e970b2e78d889c42bf0813af66857b6053277a97ce48ecb07135d1877fc42f7a28eb7223a3f457bc397c25ef31ea9d172e6009cde0181700a574f21f712836b3d9490d2520a3b03ae57e36149a9041346d4db2f75fcd138ec0bd829cf90ebffddfd227c103d9c5461d99e4a6fe4baf652ea6920677e7937b4f430017fb9d75e7ba9623453f9ab276e2fdadba0390e1bfa8ae01a2ba629ce1bfc4b34ee5a7da455bae5edb12d0424db329658ff0a799abdd393e64dd",
+      "domain": ".eccsidmu.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "OAMAuthnCookie_eccsuat.cbic.gov.in_443",
+      "value": "145cfd11f524710112ca2b62ecc9e79d4ffa2a61%7Enltfg%2FjVrOMfuM%2FH%2Fd5C4Qw3bSJmiTSnH2OTH363Hz22MtKpGRhF4xHHTGjYevl6KqXbwd%2Fcgo139oK3zt0uFiZ%2BtyBxIzI9hDyTcXUQWuKVlTeAOfR%2FgShglZWLT8YEu2f%2FVlpPlrDAsJmRvOhyNKzSGqXIwl1CegqnpDLP%2F2TO2QO3AR74mZSOTpb08y9J8Cg8TxY0zwihxKNQqFiw2y87LiC4YHNMbomhX5eO9r2qWSieoGrzpXyP5Tb61JRX5mOXEDR%2B6Czv%2FERogbLtRB%2FCc8bsiRTYhYBY7ouxy5a7sLLrGl3b758LbZJPl8OdcFOYMpd1GUKeKx9a6kGT3DiYQJFydpOqnU2qCAec9P5oDU8AHMbDmPfBOUTwPCaGorYqQVUqbKO%2B3ITWxCrYZp8UEL5dh76jxb5DjAf8O2z8dnfZQSBk4PrhOWrKV77349jOPbGdesS5zWf01t2kKqnGTuDnAnHeP9cyLbRX4sEmgS2tF0yghbCNRU6PrucNZ7ojTn1jvyTYvjFjy3KLFw%3D%3D",
+      "domain": "eccsuat.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "TS014bb4dc",
+      "value": "01d7c284c0c753aaadcc5db5b0192768441045f2d059bc5f55378b8a9dadad1f55724a1629abfd20f93b1e399582f2a931e046cdc7362afd774eca58c222fb78446c6e73106dbc917faeef4dd1ac6a6222b135165640ec0dc702ef27bfbb133935ec8862e0",
+      "domain": ".eccsuat.cbic.gov.in",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Strict"
+    }
+  ],
+  "origins": []
+}

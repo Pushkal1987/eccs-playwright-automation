@@ -1,19 +1,48 @@
 export const menuSelectionData = {
 
-    ecmDocFiling_MenuSelectionData: {
+    ecmDocFiling: {
         mainMenu: "IMPORT",
         subMenu: "Manual Filing",
         subSubMenu: "File ECM - Documents"
     },
 
-    printECM_MenuSelectionData: {
+    ecmNonDocFiling: {
+        mainMenu: "IMPORT",
+        subMenu: "Manual Filing",
+        subSubMenu: "File ECM - Non-Documents"
+    },
+
+
+    printECM: {
         mainMenu: "IMPORT",
         subMenu: "Print  ECM",
     },
 
-    feedIGMNumber_MenuSelectionData: {
+    feedIGMNumber: {
         mainMenu: "IMPORT",
         subMenu: "Manual Filing",
         subSubMenu: "Feed IGM Number (Feed IGM)"
     },
+
+    fileCBEXI: {
+        mainMenu: "IMPORT",
+        subMenu: "Manual Filing",
+        subSubMenu: "File CBE-XI"
+    },
+
+    fileCBEXII: {
+        mainMenu: "IMPORT",
+        subMenu: "Manual Filing",
+        subSubMenu: "File CBE-XII"
+    },
+    arrivalScan: {
+        mainMenu: "IMPORT",
+        subMenu: "Arrival Scan"
+    },
+
+    ecmWeight: {
+        mainMenu: "IMPORT",
+        subMenu: "Record Weight",
+        subSubMenu: "ECM Weight"
+    }
 };

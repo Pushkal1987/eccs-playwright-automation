@@ -1,8 +1,26 @@
+/**
+ * Helpers that log a user in and save the login session (storage state) to a file.
+ *
+ * Responsibilities:
+ *  - Work out where the saved session of each role is stored
+ *  - Log in as a role (username, password, then the OTP step) in a temporary browser context
+ *  - Save the session to a file so later tests can start already logged in
+ *
+ * Usage:
+ *  - Tests do not call these directly. The userLogin fixture (auth fixture file) does:
+ *      - getStorageStatePath(role) -> is there a saved session for this role?
+ *      - authenticateUser(browser, role) -> no session, or the saved one has expired: log in again
+ *  - The saved file is then loaded into a new context with browser.newContext({ storageState: path }).
+ *
+ * Note: the OTP step is not automated here. After the credentials are submitted, the code waits
+ * (up to AUTH_TIMEOUT) for the home page to appear, so the OTP has to be completed in that time.
+ */
+
 import { Browser, BrowserContext, Page } from '@playwright/test';
 import { PageObjectsManager } from '../managers/PageObjectsManager';
 import { users, UserRole } from '../config/users';
 import { HomePage } from '../pages/HomePage';
-import { Logger } from '../utils/LoggerUtils';
+import { Logger } from './LoggerUtils';
 
 import fs from 'fs';
 import path from 'path';

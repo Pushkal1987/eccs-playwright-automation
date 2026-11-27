@@ -1,16 +1,34 @@
+/**
+ * Static helpers for dates and times used in test data and reports.
+ *
+ * Usage:
+ *  - Call the methods directly; no object needs to be created:
+ *      const today = DateUtils.getCurrentDate();
+ *      const time = DateUtils.getCurrentTime();
+ *
+ * Note: all values use the time zone of the machine running the tests, so a CI machine
+ * in UTC returns different times than a local machine in IST.
+ */
+
 export class DateUtils {
 
     private static readonly locale = 'en-GB';
 
-    static getCurrentDate(): string {
-        return new Intl.DateTimeFormat(this.locale).format(new Date());
+    // DD/MM/YYYY
+    static getCurrentDate(timeZone?: string): string {
+        return new Intl.DateTimeFormat('en-GB', {
+            timeZone,
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric'
+        }).format(new Date());
     }
 
+    // HH:MM
     static getCurrentTime(): string {
         return new Intl.DateTimeFormat(this.locale, {
             hour: '2-digit',
             minute: '2-digit',
-            second: '2-digit',
             hour12: false
         }).format(new Date());
     }

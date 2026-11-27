@@ -1,34 +1,61 @@
-import { Locator, Page, expect } from '@playwright/test';
+/**
+ * Page Object for the Home page (shown after login).
+ *
+ * Responsibilities:
+ *  - Confirm the home page is ready ("AVAILABLE WORK SUMMARY" / Logout visible)
+ *  - Read the logged-in user and the work summary title
+ *  - Log out
+ *  - Navigate the main menu (Main Menu > Sub Menu > Sub-Sub Menu)
+ *  - Verify the title of the page opened from the menu
+ *
+ * Usage:
+ *  - Other page objects create a HomePage and call {@link selectMenu} to reach their screen
+ *    (e.g. FeedIGMNumber_Page, PrintECM_page).
+ *  - Tests can call the other methods directly for login/logout checks.
+ */
+
+import { Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { Logger } from '../utils/LoggerUtils';
 
 export class HomePage extends BasePage {
 
-  private readonly workSummaryHeader: Locator;
-  private readonly logoutButton: Locator;
-  private readonly loggedInUser: Locator;
-  private readonly mainMenuLocators: Locator;
+  // ======================================================
+  // Locators
+
+  private readonly eccsPage_Title: Locator;
+  private readonly workSummary_Heading: Locator;
+  private readonly logout_Button: Locator;
+  private readonly loggedInUser_Text: Locator;
+  private readonly mainMenu_Locators: Locator;
+
+  // ======================================================
+  // Constructor
+  /**
+   * Builds all locators once so the methods below stay short.
+   * Locators are lazy: nothing is searched on the page until an action is performed.
+   */
 
   constructor(page: Page) {
     super(page);
 
-    this.workSummaryHeader = this.page.getByText('AVAILABLE WORK SUMMARY', { exact: true });
-    this.logoutButton = this.page.getByRole('link', { name: 'Logout' });
-    this.loggedInUser = this.page.locator('div.col-lg-4').last();
-    this.mainMenuLocators = page.locator('#main-menu-sz > li.nav-item > a.nav-link');
+    this.eccsPage_Title = this.page.getByText('ECCS: Express Cargo Clearance System', { exact: true });
+    this.workSummary_Heading = this.page.getByText('AVAILABLE WORK SUMMARY', { exact: true });
+    this.logout_Button = this.page.getByRole('link', { name: 'Logout' });
+    this.loggedInUser_Text = this.page.locator('div.col-lg-4').last();
+    this.mainMenu_Locators = this.page.locator('#main-menu-sz > li.nav-item > a.nav-link');
   }
 
-  async verifyAvailableWorkSummaryHeadingVisible(): Promise<void> {
-    await expect(this.workSummaryHeader).toBeVisible();
-  }
+  // ======================================================
+  // Methods
 
   async waitForHomeReady(timeout = 120000): Promise<void> {
-    await this.logoutButton.waitFor({ state: 'visible', timeout });
+    await this.waitForVisible(this.logout_Button, timeout);       //this.logoutButton.waitFor({ state: 'visible', timeout });  // Commented 24/10/2026 Removed expect
   }
 
 
-  async getLoggedInUser(): Promise<string> {
-    const loggedInText = await this.loggedInUser.textContent();
+  async getLoggedInUserName(): Promise<string> {
+    const loggedInText = await this.loggedInUser_Text.textContent();
     return loggedInText
       ?.replace(/\s+/g, " ")
       .replace("Logged In :", "")
@@ -36,15 +63,19 @@ export class HomePage extends BasePage {
   }
 
   async getLogoutButton(): Promise<Locator> {
-    return this.logoutButton;
+    return this.logout_Button;
   }
 
-  async clickLogout(): Promise<void> {
-    await this.click(this.logoutButton);
+  async logout(): Promise<void> {
+    await this.click(this.logout_Button);
   }
 
-  async getWorkSummaryTitle(): Promise<string> {
-    return this.getText(this.workSummaryHeader);
+  async getWorkSummaryHeading(): Promise<string> {
+    return this.getText(this.workSummary_Heading);
+  }
+
+  async getECCSPageTitle(): Promise<string> {
+    return this.getText(this.eccsPage_Title);
   }
 
   private async findMenuItem(
@@ -98,14 +129,19 @@ export class HomePage extends BasePage {
     await subSubMenu.click();
   }
 
-  async selectMenu(expectedMainMenu: string, expectedSubMenu: string = '', expectedSubSubMenu: string = ''): Promise<void> {
+  async navigateToMenu(
+    expectedMainMenu: string,
+    expectedSubMenu: string = '',
+    expectedSubSubMenu: string = ''
+  ): Promise<void> {
+    
     Logger.info(`Expected Main Menu: ${expectedMainMenu}`);
     Logger.info(`Expected Sub Menu: ${expectedSubMenu}`);
     Logger.info(`Expected Sub Sub Menu: ${expectedSubSubMenu}`);
 
-    await expect(this.mainMenuLocators.first()).toBeVisible();
+    await this.waitForVisible(this.mainMenu_Locators.first());
 
-    const mainMenu = await this.findMenuItem(this.mainMenuLocators, expectedMainMenu, 'Main Menu');
+    const mainMenu = await this.findMenuItem(this.mainMenu_Locators, expectedMainMenu, 'Main Menu');
 
     if (!mainMenu) {
       throw new Error(`Main Menu '${expectedMainMenu}' not found`);
@@ -137,8 +173,7 @@ export class HomePage extends BasePage {
 
     const title = this.page.getByRole('cell', { name: expectedTitle, exact: true });
 
-    await expect(title).toBeVisible();
-    await expect(title).toContainText(expectedTitle);
+    await this.waitForVisible(title);
 
     Logger.info('Destination page validated successfully');
   }

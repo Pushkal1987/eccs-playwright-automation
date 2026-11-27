@@ -1,9 +1,28 @@
-import { Page, Locator, expect } from '@playwright/test';
+/**
+ * Page Object for the "Print ECM" screen (Courier module).
+ *
+ * Responsibilities:
+ *  - Navigate to the screen through the menu
+ *  - Fill the search criteria (from/to date, airlines, flight number, ECM reference number)
+ *  - Search / reset the results
+ *  - Read the status of an ECM from the results table
+ *
+ * Usage:
+ *  - Call {@link printECM} to navigate, fill the criteria and search in one go, or
+ *  - call the individual methods for step-level control in a test.
+ *
+ * Note: {@link getECMStatus} is not part of {@link printECM}. Call it after the
+ * search so the results table is populated.
+ */
+
+import { Page, Locator } from '@playwright/test';
 import { BasePage } from '../../BasePage';
 import { HomePage } from "../../HomePage";
 import { menuSelectionData } from '../../../test-data/courier/menuSelectionData';
 import { printECMData } from '../../../test-data/courier/printECMData';
 import { Logger } from '../../../utils/LoggerUtils';
+import { TableUtils } from '../../../utils/TableUtils';
+
 
 export class PrintECM_page extends BasePage {
 
@@ -11,65 +30,73 @@ export class PrintECM_page extends BasePage {
     private readonly homePage: HomePage;
 
     // Menu Selection
-    private readonly mainMenu: string = menuSelectionData.printECM_MenuSelectionData.mainMenu;
-    private readonly subMenu: string = menuSelectionData.printECM_MenuSelectionData.subMenu;
+    private readonly mainMenu: string = menuSelectionData.printECM.mainMenu;
+    private readonly subMenu: string = menuSelectionData.printECM.subMenu;
+
+    // Constants
+
+    // Column indexes of the ECM results table (0-based; column 0 is not used here)
+    private static readonly COL_ECM_NUMBER = 1;
+    private static readonly COL_FLIGHT_NUMBER = 2;
+    private static readonly COL_ECM_DATE = 3;
+    private static readonly COL_STATUS = 4;
+    private static readonly COL_ECM_AMENDMENT_REMARKS = 5;
 
     // Page Locators
-    private readonly searchHeading: Locator;
-    private readonly fromDateInput: Locator;
-    private readonly toDateInput: Locator;
-    private readonly airlinesDropdown?: Locator;
-    private readonly flightNumberDropdown?: Locator;
-    private readonly ecmReferenceNumberInput?: Locator;
-    private readonly searchButton: Locator;
-    private readonly resetButton: Locator;
+    private readonly search_Heading: Locator;
+    private readonly fromDate_Input: Locator;
+    private readonly toDate_Input: Locator;
+    private readonly airlines_Dropdown?: Locator;
+    private readonly flightNumber_Dropdown?: Locator;
+    private readonly ecmReferenceNumber_Input?: Locator;
+    private readonly search_Button: Locator;
+    private readonly reset_Button: Locator;
 
-    private readonly tableBody: Locator;
+    private readonly printECMTableBody: Locator;
 
     // Constructor
     constructor(page: Page) {
         super(page);
 
-        this.homePage = new HomePage(page);
+        this.homePage = new HomePage(this.page);
 
-        this.searchHeading = page.getByText('SEARCH CRITERION');
-        this.fromDateInput = page.getByRole('textbox').first();
-        this.toDateInput = page.getByRole('textbox').nth(1);
-        this.airlinesDropdown = page.getByRole('combobox').first();
-        this.flightNumberDropdown = page.getByRole('combobox').last();
-        this.ecmReferenceNumberInput = page.getByRole('textbox').last();
-        this.searchButton = page.locator('a[href*="getECMList.do"]');
-        this.resetButton = page.getByAltText('Clear');
+        this.search_Heading = this.page.getByText('SEARCH CRITERION');
+        this.fromDate_Input = this.page.getByRole('textbox').first();
+        this.toDate_Input = this.page.getByRole('textbox').nth(1);
+        this.airlines_Dropdown = this.page.getByRole('combobox').first();
+        this.flightNumber_Dropdown = this.page.getByRole('combobox').last();
+        this.ecmReferenceNumber_Input = this.page.getByRole('textbox').last();
+        this.search_Button = this.page.locator('a[href*="getECMList.do"]');
+        this.reset_Button = this.page.getByAltText('Clear');
 
-        this.tableBody = page.locator("//table[3]//tbody");
+        this.printECMTableBody = this.page.locator("table").nth(2).locator("tbody");
     }
 
     // Methods
 
-    async selectMenu(): Promise<void> {
+    async navigateToPrintECMScreen(): Promise<void> {
         Logger.info(`Selecting Menu: ${this.mainMenu} > ${this.subMenu}.`);
-        await this.homePage.selectMenu(this.mainMenu, this.subMenu);
-        await expect(this.searchHeading).toContainText('SEARCH CRITERION');
+        await this.homePage.navigateToMenu(this.mainMenu, this.subMenu);
     }
 
     async enterFromDate(): Promise<void> {
         Logger.info(`Entering From Date ${printECMData.fromDate}.`);
-        await this.fill(this.fromDateInput, printECMData.fromDate);
+        await this.fill(this.fromDate_Input, printECMData.fromDate);
     }
 
     async enterToDate(): Promise<void> {
         Logger.info(`Entering To Date ${printECMData.toDate}`);
-        await this.fill(this.toDateInput, printECMData.toDate);
+        await this.fill(this.toDate_Input, printECMData.toDate);
     }
 
     async selectAirlines(): Promise<void> {
         Logger.info(`Selecting Airlines: ${printECMData.airlines}`);
 
-        if (!this.airlinesDropdown) {
+        if (!this.airlines_Dropdown) {
             Logger.warn('Airlines is not available.');
             return;
         } else {
-            await this.selectOption(this.airlinesDropdown, printECMData.airlines);
+            await this.selectOption(this.airlines_Dropdown, printECMData.airlines);
             Logger.success(`Airlines ${printECMData.airlines} selected successfully.`);
         }
     }
@@ -77,11 +104,11 @@ export class PrintECM_page extends BasePage {
     async selectFlightNumber(): Promise<void> {
         Logger.info(`Selecting Flight Number: ${printECMData.flightNumber}`);
 
-        if (!this.flightNumberDropdown) {
+        if (!this.flightNumber_Dropdown) {
             Logger.warn(`Flight Number is not available`);
             return;
         } else {
-            await this.selectOption(this.flightNumberDropdown, printECMData.flightNumber);
+            await this.selectOption(this.flightNumber_Dropdown, printECMData.flightNumber);
             Logger.success(`Flight Number ${printECMData.flightNumber} selected successfully.`);
         }
     }
@@ -89,137 +116,84 @@ export class PrintECM_page extends BasePage {
     async enterECMReferenceNumber(ecmNumber: any): Promise<void> {
         Logger.info(`Entering ECM Reference Number: ${ecmNumber}`);
 
-        if (!this.ecmReferenceNumberInput) {
+        if (!this.ecmReferenceNumber_Input) {
             Logger.warn(`ECM Reference Number is not available`);
             return;
 
         } else {
-            await this.fill(this.ecmReferenceNumberInput, ecmNumber);
+            await this.fill(this.ecmReferenceNumber_Input, ecmNumber);
             Logger.success(`ECM Reference Number: ${ecmNumber} entered successfully`)
         }
     }
 
-    async clickSearch(): Promise<void> {
+    async searchEcm(): Promise<void> {
         Logger.info(`Clicking on Search button`);
-        await this.click(this.searchButton);
+        await this.click(this.search_Button);
     }
 
-    async clickReset(): Promise<void> {
+    async resetPrintEcm(): Promise<void> {
         Logger.info(`Clicking on Reset button`);
-        await this.click(this.resetButton);
-        await expect(this.tableBody).toBeVisible();
+        await this.click(this.reset_Button);
     }
-    /*
-        private async getECMStatusLegacy(ecmNumber: string): Promise<string> {
-            Logger.info(`Checking ECM Status for ${ecmNumber}`);
-    
-            const rows = this.tableBody.locator('tr');
-            const rowCount = await rows.count();
-    
-            for (let i = 0; i < rowCount; i++) {
-                const row = rows.nth(i);
-    
-                const ecmText = await row.locator('td:nth-child(2)').textContent();
-    
-                if (ecmText?.trim() === ecmNumber) {
-                    const status = await row.locator('td:nth-child(5)').textContent();
-    
-                    Logger.info(`ECM Number: ${ecmNumber} Status: ${status}`);
-                    return status?.trim() ?? '';
-                }
-            }
-            await this.page.waitForFunction(
-                (number) => {
-                    const row = Array.from(document.querySelectorAll('tr')).find((candidate) =>
-                        Array.from(candidate.cells).some((cell) => cell.textContent?.trim() === number),
-                    );
-                    return Boolean(row?.cells[4]?.textContent?.trim());
-                },
-                ecmNumber,
-                { timeout: 10000 },
-            );
-            return this.getECMStatus(ecmNumber);
-        }
-    
-        async getECMStatus(ecmNumber: any): Promise<string> {
-    
-            Logger.info(`Checking ECM Status for ECM Number: ${ecmNumber}`);
-    
-            if (!ecmNumber?.trim()) {
-                throw new Error('ECM Number is null or empty');
-            }
-            await this.page.waitForFunction(
-                (number) => {
-                    const row = Array.from(document.querySelectorAll('tr')).find((candidate) =>
-                        Array.from(candidate.cells).some((cell) => cell.textContent?.trim() === number),
-                    );
-                    return Boolean(row?.cells[4]?.textContent?.trim());
-                },
-                ecmNumber,
-                { timeout: 10000 },
-            );
-    
-            const row = this.page.locator('tr').filter({ hasText: ecmNumber }).first();
-            
-            const status = (await row.locator('td').nth(4).innerText()).trim();
-            
-            if (!status) {
-                throw new Error(`Status is empty for ECM Number ${ecmNumber}`);
-            }
-    
-            Logger.info(`ECM Number: ${ecmNumber} status is "${status}"`);
-            return status;
-        }
-            */
 
-    async getECMStatus(ecmNumber: string): Promise<string> {
-        const number = ecmNumber?.trim();
+    async verifyEcmNumberInTable(ecmNumber: string): Promise<string> {
+        const ecmNum = await TableUtils.getCellValue(this.printECMTableBody, ecmNumber, PrintECM_page.COL_ECM_NUMBER); //this.getColumnValue(ecmNumber, FileCBEXI_Page.COL_ECM_NUMBER, 'ECM Number');
+        Logger.info(`Fetched ECM Number: ${ecmNum}`);
+        return ecmNum;
+    }
 
-        if (!number) {
-            throw new Error('ECM Number: ${number} is not available');
-        }
+    async verifyFlightNumberInTable(ecmNumber: string): Promise<string> {
+        const flightNum = await TableUtils.getCellValue(this.printECMTableBody, ecmNumber, PrintECM_page.COL_FLIGHT_NUMBER); //this.getColumnValue(ecmNumber, FileCBEXI_Page.COL_FLIGHT_NUMBER, 'Flight Number');
+        Logger.info(`Fetched Flight Number: ${flightNum}`);
+        return flightNum;
+    }
 
-        Logger.info(`Checking ECM status for ${number}`);
+    async verifyEcmDateInTable(ecmNumber: string): Promise<string> {
+        const ecmDate = await TableUtils.getCellValue(this.printECMTableBody, ecmNumber, PrintECM_page.COL_ECM_DATE);
+        Logger.info(`Fetched ECM Date: ${ecmDate}`);
+        return ecmDate;
+    }
 
-        // Wait until the table body is visible.
-        await expect(this.tableBody).toBeVisible();
-
-        const rows = this.tableBody.locator('tr');
-
-        // Wait until at least one row is visible.
-        await expect(rows.first()).toBeVisible();
-
-        const rowCount = await rows.count();
-        let status = '';
-
-        for (let i = 0; i < rowCount; i++) {
-            const row = rows.nth(i);
-            const ecmText = (await row.locator('td').nth(1).innerText()).trim();
-
-            if (ecmText === number) {
-                status = (await row.locator('td').nth(4).innerText()).trim();
-                break; // Stop once the matching ECM row is found.
-            }
-        }
-
-        if (!status) {
-            throw new Error(`Status not found for ECM Number ${number}`);
-        }
-
-        Logger.info(`ECM Number: ${number} status is "${status}"`);
+    async verifyStatusInTable(ecmNumber: string): Promise<string> {
+        const status = await TableUtils.getCellValue(this.printECMTableBody, ecmNumber, PrintECM_page.COL_STATUS);
+        Logger.info(`Fetched Status: ${status}`);
         return status;
     }
 
-    async printECM(ecmNumber: string | null): Promise<void> {
+    async openEcmReferenceNumber(ecmNumber: string): Promise<void> {
+        Logger.info(`Clicking on ECM Number Hyperlink: ${ecmNumber}`);
+        await TableUtils.clickLinkInRow(this.printECMTableBody, ecmNumber, PrintECM_page.COL_ECM_NUMBER);
+    }
+
+    // ***** End-to-end flow *****
+
+    /*
+     * Runs the Print ECM search flow for one ECM:
+     *  1. Navigate to the screen 
+     *  2. Enter the from/to dates
+     *  3. Select airlines and flight number
+     *  4. Enter the ECM reference number
+     *  5. Click Search
+     *
+     * @param ecmNumber ECM reference number to search for.
+     *
+     * NOTE: this only runs the search. Call getECMStatus(ecmNumber) afterwards
+     * to read the status from the results table.
+     */
+
+    async printECM(ecmNumber: string): Promise<void> {
         Logger.info(`Print ECM started for ECM: ${ecmNumber}`);
 
-        await this.selectMenu();
+        await this.navigateToPrintECMScreen();
         await this.enterFromDate();
         await this.enterToDate();
         await this.selectAirlines();
         await this.selectFlightNumber();
         await this.enterECMReferenceNumber(ecmNumber);
-        await this.clickSearch();
+        await this.searchEcm();
+        await this.verifyEcmNumberInTable(ecmNumber);
+        await this.verifyFlightNumberInTable(ecmNumber);
+        await this.verifyEcmDateInTable(ecmNumber);
+        await this.verifyStatusInTable(ecmNumber);
     }
-
 }

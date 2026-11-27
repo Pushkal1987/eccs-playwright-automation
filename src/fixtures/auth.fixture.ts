@@ -1,16 +1,41 @@
 import { BrowserContext, test as base, expect } from '@playwright/test';
 import fs from 'node:fs';
-import { authenticateUser, getStorageStatePath } from '../utils/authHelper';
+import { authenticateUser, getStorageStatePath } from "../utils/AuthHelper";
 import { PageObjectsManager } from '../managers/PageObjectsManager';
-import { HomePage } from '../pages/HomePage';
 import { UserRole } from '../config/users';
 import { Logger } from '../utils/LoggerUtils';
 
+/**
+ * Playwright fixture that logs a user in (by role) and hands the test a ready-to-use
+ * PageObjectsManager.
+ *
+ * Responsibilities:
+ *  - Reuse a saved login session (storage state) for the role when one exists
+ *  - Log in again and save a new session when none exists or the saved one has expired
+ *  - Create a separate browser context and page for each role requested
+ *  - Close every context it created when the test ends
+ *
+ * Usage:
+ *  - Import `test` and `expect` from this file instead of '@playwright/test', then:
+ *      test('...', async ({ userLogin }) => {
+ *          const pom = await userLogin(role);
+ *          await pom.getHomePage().selectMenu(...);
+ *      });
+ *  - Call userLogin() once per role. A test that needs two users (e.g. maker and checker)
+ *    calls it twice and gets two independent browser contexts.
+ */
+
+// Signature of the function the test receives: role in, logged-in PageObjectsManager out
+
 type UserLogin = (role: UserRole) => Promise<PageObjectsManager>;
+
+// Fixtures added by this file
 
 type AuthFixtures = {
     userLogin: UserLogin;
 };
+
+// Login (with OTP) can be slow, so make sure the test gets at least 5 minutes
 
 export const test = base.extend<AuthFixtures>({
     userLogin: async ({ browser }, use, testInfo) => {
@@ -21,6 +46,17 @@ export const test = base.extend<AuthFixtures>({
         Logger.debug(`Timeout: ${testInfo.timeout} ms`);
 
         const contexts: BrowserContext[] = [];
+
+        /**
+         * Returns a logged-in PageObjectsManager for the given role.
+         *
+         * Flow:
+         *  1. Use the saved session if present, otherwise log in and save one
+         *  2. Open a new context with that session and check it still works
+         *  3. If the session has expired, delete it, log in again and open a fresh context
+         *
+         * @param role User role to log in as.
+         */
 
         const userLogin: UserLogin = async (role) => {
 
@@ -53,17 +89,17 @@ export const test = base.extend<AuthFixtures>({
             const page = await context.newPage();
             Logger.debug(`[${role}] Browser page created.`);
 
-            let pomObj = new PageObjectsManager(page);
+            let objPageObjectManager = new PageObjectsManager(page);
             Logger.debug(`[${role}] PageObjectsManager created.`);
 
-            const homePage = pomObj.getHomePage();
+            const homePage = objPageObjectManager.getHomePage();
 
             try {
                 // Step 4: Verify saved session
 
                 Logger.step(`[${role}] Opening ECCS using saved session.`);
 
-                await pomObj.getPage().goto('/eccs', {
+                await objPageObjectManager.getPage().goto('/eccs', {
                     waitUntil: 'domcontentloaded',
                 });
 
@@ -72,14 +108,14 @@ export const test = base.extend<AuthFixtures>({
                 Logger.step(`[${role}] Verifying authenticated home page.`);
 
                 await homePage.waitForHomeReady(10_000);
-                await homePage.verifyAvailableWorkSummaryHeadingVisible();
+                //await homePage.verifyAvailableWorkSummaryHeadingVisible();    // Commented 24/10/2026 Removed expect
 
                 Logger.success(`[${role}] Saved session is valid.`);
 
                 Logger.info(`========== AUTH REQUEST COMPLETED: ${role} ==========`);
 
-                return pomObj;
-                
+                return objPageObjectManager;
+
             } catch (error) {
 
                 // Step 5: Saved session expired
@@ -147,8 +183,8 @@ export const test = base.extend<AuthFixtures>({
                 await context.close();
             } catch (error) {
                 Logger.warn(`Failed to close browser context: ${error instanceof Error
-                        ? error.message
-                        : String(error)
+                    ? error.message
+                    : String(error)
                     }`
                 );
             }

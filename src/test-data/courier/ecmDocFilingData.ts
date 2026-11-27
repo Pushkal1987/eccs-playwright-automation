@@ -1,4 +1,5 @@
 import { DateUtils } from "../../utils/DateUtils";
+import { RandomUtils } from "../../utils/RandomUtils";
 
 export const ecmDocFilingData = {
 
@@ -19,17 +20,20 @@ export const ecmDocFilingData = {
 
     flightDetailsData: {
         airlines: "Aeroflot",
-        flightNumber: "A002",
+        flightNumber: "AA 1265",
         airportOfArrival: "AMT",
-        airportOfShipment: "ACC",
+        airportOfShipment: "AAC",
         dateOfArrival: DateUtils.getCurrentDate(),
-        timeOfArrival: "12:27"
+        timeOfArrival: DateUtils.getCurrentTime(),
     },
 
-    mawbNumberCount: 2,
+    mawbNumberCount: 1,
+    mawbNumber: RandomUtils.generateMAWBNumber(),
+
+    hawbNumberCount: 1,
 
     hawbDetailsData: {
-        hawbNumber: `HAWB${DateUtils.getCurrentTimestamp()}`,
+        hawbNumber: RandomUtils.generateHAWBNumber(),
         caseOfCRN: "NO",
         numberOfPackages: "1",
         weight: "10",
@@ -60,5 +64,6 @@ export const ecmDocFilingData = {
     currency: "INR",
     shipmentToBeTransShipped: "YES",
     placeOfTransShipment: "Delhi",
+    crnNumber: RandomUtils.generateCRNNumber(),
     
 }

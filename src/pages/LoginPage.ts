@@ -1,58 +1,102 @@
-import { expect, Locator, Page } from '@playwright/test';
+/**
+ * Page Object for the Login screen, including the OTP step.
+ *
+ * Responsibilities:
+ *  - Open the login URL
+ *  - Enter the username and password and click Login
+ *  - Wait for the "OTP has been sent" message
+ *  - Enter the OTP manualy and validate it
+ *
+ * Usage:
+ *  - Login is a two-stage flow, so a test calls both methods in order:
+ *      1. {@link login}            -> username + password + Login click
+ *      2. {@link completeOTPLogin} -> wait for the OTP message, enter the OTP, validate
+ *  - Or call the individual methods for step-level control in a test.
+ *  - After the OTP is validated, use HomePage.waitForHomeReady() to confirm the login worked.
+ */
+
+import { Locator, Page } from '@playwright/test';
 import { routes } from '../constants/routes';
 import { BasePage } from './BasePage';
+import { Logger } from '../utils/LoggerUtils';
+
 
 export class LoginPage extends BasePage {
 
-    private readonly usernameInput: Locator;
-    private readonly passwordInput: Locator;
-    private readonly loginButton: Locator;
-    private readonly availableHeading: Locator;
+  // ======================================================
+  // Locators
 
+  private readonly username_Input: Locator;
+  private readonly password_Input: Locator;
+  private readonly login_Button: Locator;
 
-    constructor(page: Page) {
-        super(page);
+  private readonly otp_Input: Locator;
+  private readonly otpSent_Message: Locator;
+  private readonly verifyOTP_Button: Locator;
 
-        this.usernameInput = this.page.getByRole('textbox', { name: 'Username' });
-        this.passwordInput = this.page.getByRole('textbox', { name: 'Password' });
-        this.loginButton = this.page.getByRole('button', { name: 'Login' });
+  // ======================================================
+  // Constructor
+  /**
+   * Builds all locators once so the methods below stay short.
+   * Locators are lazy: nothing is searched on the page until an action is performed.
+   * Fields are found by their accessible name; /.../i makes the match case-insensitive.
+   */
 
-        this.availableHeading = this.page.getByRole('heading', { name: 'Enter your Single Sign-On credentials below' });
-    }
+  constructor(page: Page) {
+    super(page);
 
-    // These locators are common for all roles.
-    // Replace the labels if your application uses different labels.
+    this.username_Input = this.page.getByRole('textbox', { name: /username/i });
+    this.password_Input = this.page.getByRole('textbox', { name: /password/i });
+    this.login_Button = this.page.getByRole('button', { name: /login/i });
+    this.otp_Input = this.page.getByRole('textbox', { name: 'Enter OTP' });
+    this.otpSent_Message = this.page.getByText('OTP has been sent on');
+    this.verifyOTP_Button = this.page.getByRole('button', { name: 'Validate OTP' });
+  }
 
+  // ======================================================
+  // Methods
 
-    async openURL(): Promise<void> {
-        await this.navigateTo(routes.login);
-    }
+  async openLoginPage(): Promise<void> {
+    Logger.info('Opening login page');
+    await this.navigateTo(routes.login);
+  }
 
-    async enterUsername(username: string): Promise<void> {
-        await this.fill(this.usernameInput, username);
-    }
+  async enterUsername(username: string): Promise<void> {
+    await this.waitForVisible(this.username_Input);
+    await this.fill(this.username_Input, username);
+  }
 
-    async enterPassword(password: string): Promise<void> {
-        await this.fill(this.passwordInput, password);
-    }
+  async enterPassword(password: string): Promise<void> {
+    await this.waitForVisible(this.password_Input);
+    await this.fill(this.password_Input, password);
+  }
 
-    async clickLoginButton(): Promise<void> {
-        await this.click(this.loginButton);
-    }
+  async submitLogin(): Promise<void> {
+    await this.login_Button.click({ noWaitAfter: true });
+  }
 
-    async login(username: string, password: string): Promise<void> {
-        // Open the common login page.
-        await this.openURL();
+  async waitForOTPSentMessage(): Promise<void> {
+    await this.waitForVisible(this.otpSent_Message);
+  }
 
-        // Fill the credentials received from the caller.
-        await this.enterUsername(username);
-        await this.enterPassword(password);
+  async enterOTP(otp: string): Promise<void> {
+    await this.fill(this.otp_Input, otp);
+  }
 
-        // Submit the login form.
-        await this.clickLoginButton();
+  async clickVerifyOTPButton(): Promise<void> {
+    await this.click(this.verifyOTP_Button);
+  }
 
-        // All roles go to the dashboard after successful login.
-        // Change this URL check if your dashboard URL is different.
-        //await expect(this.availableHeading).toHaveText('Enter your Single Sign-On credentials below');
-    }
+  async login(username: string, password: string): Promise<void> {
+    await this.openLoginPage();
+    await this.enterUsername(username);
+    await this.enterPassword(password);
+    await this.submitLogin();
+  }
+
+  async completeOTPLogin(otp: string): Promise<void> {
+    await this.waitForOTPSentMessage();
+    await this.enterOTP(otp);
+    await this.clickVerifyOTPButton();
+  }
 }

@@ -1,8 +1,32 @@
 import winston from "winston"; 
 import Transport from "winston-transport"; 
+import DailyRotateFile from "winston-daily-rotate-file";
+
+/**
+ * Logger for the whole framework (built on winston).
+ *
+ * Responsibilities:
+ *  - Define the log levels used by the framework (error, warn, success, info, step, test, debug)
+ *  - Print every log line to the terminal with the level coloured
+ *  - Write every log line to daily log files (framework, combined and error logs)
+ *  - Give the page objects, fixtures and tests one simple class to call: Logger
+ *
+ * Usage:
+ *  - Import the class and call the static methods; no object needs to be created:
+ *      Logger.info('Navigating to menu');
+ *      Logger.success('ECM filed');
+ *      Logger.error('ECM number not found');
+ *  - Both `import { Logger }` and `import Logger` (default export) work.
+ *
+ * Output:
+ *  - Terminal: 26/10/2026 14:05:09 [INFO] message   (only the level is coloured)
+ *  - Files:    2026-10-26 14:05:09 [INFO] message   (written to src/logs/)
+ */
+
+
 // ======================================================  
 // Custom Log Levels  
-// ======================================================  
+
 const customLevels = { 
     levels: 
     { 
@@ -17,8 +41,7 @@ const customLevels = {
 }; 
  
 // ======================================================  
-// Custom Terminal Transport  
-// ======================================================  
+// Custom Terminal Transport    
  
 class TerminalTransport extends Transport { 
     constructor() { 
@@ -67,7 +90,6 @@ class TerminalTransport extends Transport {
  
 // ======================================================  
 // File Log Format  
-// ======================================================  
  
 const fileFormat = winston.format.combine( 
     winston.format.timestamp({ 
@@ -80,8 +102,7 @@ const fileFormat = winston.format.combine(
 ); 
  
 // ======================================================  
-// Logger  
-// ======================================================  
+// Logger   
  
 const logger = winston.createLogger({ 
     levels: customLevels.levels, 
@@ -92,37 +113,36 @@ const logger = winston.createLogger({
     transports: [ 
         // ==================================================  
         // 1. Terminal / Console  
-        // ==================================================  
  
         new TerminalTransport(), 
  
-        // ==================================================  
-        // 2. Framework Log  
-        // Clears previous log on every test run  
-        // ==================================================  
- 
-        new winston.transports.File({ 
-            filename: "src/logs/framework.log",  
+        // ==================================================
+        // 2. Framework Log
+
+        new DailyRotateFile({
+            filename: "src/logs/framework-%DATE%.log",
+            datePattern: "YYYY-MM-DD",
+            maxFiles: "7d",
             format: fileFormat, 
         }), 
  
-        // ==================================================  
-        // 3. Combined Log  
-        // Keeps all logs  
-        // ==================================================  
- 
-        new winston.transports.File({ 
-            filename: "src/logs/combined.log", 
+        // ==================================================
+        // 3. Combined Log
+
+        new DailyRotateFile({
+            filename: "src/logs/combined-%DATE%.log",
+            datePattern: "YYYY-MM-DD",
+            maxFiles: "7d",
             format: fileFormat, 
         }), 
  
-        // ==================================================  
-        // 4. Error Log  
-        // Only ERROR logs  
-        // ==================================================  
- 
-        new winston.transports.File({ 
-            filename: "src/logs/error.log", 
+        // ==================================================
+        // 4. Error Log
+
+        new DailyRotateFile({
+            filename: "src/logs/error-%DATE%.log",
+            datePattern: "YYYY-MM-DD",
+            maxFiles: "7d",
             level: "error", 
             format: fileFormat, 
         }), 
@@ -131,7 +151,6 @@ const logger = winston.createLogger({
  
 // ======================================================  
 // Logger Utility Class  
-// ======================================================  
  
 export class Logger { 
  
